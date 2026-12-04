@@ -17,6 +17,13 @@ the Claude iPhone/iPad/Android apps through a self-hosted server.
   as text (manual or auto-generated, optional translation and timestamps).
 - **YouTube search** — `youtube_search_videos` finds videos with the official YouTube
   Data API (filters: language, date, duration, channel) and returns their details.
+- **Books (legal open sources)** — `search_books` searches Project Gutenberg, Open
+  Library and the Internet Archive; `read_book` reads the full text, page by page, of
+  public-domain books only (Gutenberg, and old library scans of the Internet Archive).
+  A lending-only book is never downloaded: its borrow link is returned instead.
+- **Research papers** — `search_papers` searches arXiv and Semantic Scholar (abstract,
+  citations, TL;DR, DOI, legal open-access PDF link); `read_paper` reads an arXiv paper's
+  full text from its PDF. No shadow library (Z-Library, Anna's Archive, LibGen, Sci-Hub).
 - **X posts** — `read_x_post` reads one public post on X from its link (full text of
   long posts and X articles, author, date, stats, quoted post, media links) via FxTwitter, with X's
   oEmbed as a fallback. No X account or API key.
@@ -187,6 +194,7 @@ locally, e.g. from a cloud sandbox.
 | `OBSIDIAN_ENABLE_GRAPHS` | on in stdio, off in http | Expose `generate_graph` |
 | `OBSIDIAN_YOUTUBE_PROXY` | *(unset)* | Proxy URL for `youtube_transcript` (YouTube often blocks cloud IPs) |
 | `OBSIDIAN_YOUTUBE_API_KEY` | *(unset)* | YouTube Data API v3 key for `youtube_search_videos` |
+| `OBSIDIAN_S2_API_KEY` | *(unset)* | Optional free Semantic Scholar API key for `search_papers` (without it, the shared rate limit applies) |
 | `OBSIDIAN_X_INBOX_ACCOUNT` | *(unset)* | Public X username (no @) read by `read_x_inbox` |
 | `OBSIDIAN_X_SEARCH_COOKIES` | *(unset)* | Browser cookies of the dedicated account for `search_x`: `auth_token=...; ct0=...` |
 | `OBSIDIAN_X_SEARCH_COOKIES_FILE` | *(unset)* | Instead of the variable above: path of a file holding those cookies, e.g. a Docker secret mounted at `/run/secrets/x_cookies` |
